@@ -6,3 +6,5 @@ tmp
 *cache*
 data
 *.egg-info
+*.lock
+*.backup.*
