@@ -101,7 +101,6 @@ class ControlCenter:
         {"name": "Display settings", "icon": "display-settings", "cmd": "wdisplays"},
         {"name": SEP[0], 'icon': SEP[1]},
         # {"name": "HF builds", "icon": "apk-64",
-        #  "cmd": ['rofi-apkInstaller.sh', f'{H}/HF-data/builds']},
         {"name": "Restmail", "icon": "email",
          "cmd": ["restmail"]},
         *listAvds(),
