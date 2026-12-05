@@ -1,13 +1,13 @@
 binds {
 
     Mod+Shift+Slash { show-hotkey-overlay; }
-    Super+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
-    Super+Alt+S allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
-    XF86AudioPlay        allow-when-locked=true { spawn-sh "playerctl play-pause"; }
-    XF86AudioStop        allow-when-locked=true { spawn-sh "playerctl stop"; }
-    XF86AudioPrev        allow-when-locked=true { spawn-sh "playerctl previous"; }
-    XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
-    XF86MonBrightnessUp allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
+    Mod+L hotkey-overlay-title="Lock the Screen: swaylock" { spawn "swaylock"; }
+    Mod+Alt+S             allow-when-locked=true hotkey-overlay-title=null { spawn-sh "pkill orca || exec orca"; }
+    XF86AudioPlay         allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    XF86AudioStop         allow-when-locked=true { spawn-sh "playerctl stop"; }
+    XF86AudioPrev         allow-when-locked=true { spawn-sh "playerctl previous"; }
+    XF86AudioNext         allow-when-locked=true { spawn-sh "playerctl next"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "+10%"; }
     XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "10%-"; }
     Mod+O repeat=false { toggle-overview; }
     Mod+Shift+Q repeat=false { close-window; }
@@ -136,27 +136,26 @@ binds {
 
     Mod+Shift+P { power-off-monitors; }
 
-    Mod+Return {
-        spawn-sh "kitten quick-access-terminal --detach";
-    }
 
-    Mod+Escape                { spawn-sh "fuzzel --show-action -l 15 -w 120"; }
-    Mod+grave                 { spawn-sh "fuzzel --show-action -l 15 -w 120";}
-    Mod+t                     { spawn "nemo";}
-    Mod+b                     { spawn "bluetoothControl";}
-    Mod+p                     { spawn "wdisplays";}
-    Mod+BackSpace             { spawn-sh "OPTIONS='-a top-right' controlCenter";}
-    Mod+n                     { spawn "networkControl";}
-    Mod+a                     { spawn "audioControl";}
-    Alt+Tab                   { spawn "windowSwitcher"; }
+    Mod+Return    { spawn-sh "kitten quick-access-terminal --detach";}
+    Mod+Escape    { spawn-sh "fuzzel --show-action -l 15 -w 120";}
+    Mod+grave     { spawn-sh "fuzzel --show-action -l 15 -w 120";}
+    Mod+BackSpace { spawn-sh "OPTIONS='-a top-right' controlCenter";}
+    Mod+t         { spawn "nemo";}
+    Mod+b         { spawn "bluetoothControl";}
+    Mod+p         { spawn "wdisplays";}
+    Mod+n         { spawn "networkControl";}
+    Mod+a         { spawn "audioControl";}
+    Alt+Tab       { spawn "windowSwitcher"; }
+    Mod+Tab       { toggle-overview; }
 
 
     // XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.2"; }
     // XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
     XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
 
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "volume.sh +5"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "volume.sh -5"; }
+    XF86AudioRaiseVolume allow-when-locked=true       { spawn-sh "volume.sh +5"; }
+    XF86AudioLowerVolume allow-when-locked=true       { spawn-sh "volume.sh -5"; }
     Shift+XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "volume.sh +1"; }
     Shift+XF86AudioLowerVolume allow-when-locked=true { spawn-sh "volume.sh -1"; }
     Ctrl+XF86AudioMute        { spawn-sh "volume.sh toggle";}
@@ -164,11 +163,12 @@ binds {
     Mod+XF86AudioMute         { spawn-sh "audioControl";}
     Shift+XF86AudioMute       { spawn "/usr/bin/pavucontrol";}
 
-    Ctrl+Alt+V { spawn-sh "/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=copyq com.github.hluk.copyq toggle"; }
+    Ctrl+Alt+V      { spawn-sh "/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=copyq com.github.hluk.copyq toggle"; }
     Ctrl+MouseRight { spawn-sh "/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=copyq com.github.hluk.copyq toggle"; }
 
     Ctrl+1 { spawn-sh "/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=copyq com.github.hluk.copyq previous"; }
     Ctrl+2 { spawn-sh "/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=copyq com.github.hluk.copyq next"; }
 
     Mod+Backslash {spawn-sh "makoHistory";}
+    Ctrl+Alt+Shift+O { toggle-overview; }
 }

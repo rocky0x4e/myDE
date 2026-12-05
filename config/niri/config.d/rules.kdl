@@ -1,4 +1,3 @@
-// https://niri-wm.github.io/niri/Configuration:-Window-Rules
 window-rule {
     geometry-corner-radius 10
     clip-to-geometry true
@@ -6,100 +5,84 @@ window-rule {
 }
 
 window-rule {
-    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
-    open-floating true
-}
-window-rule {
-    match app-id=r#"org.telegram.desktop"# title="^Media viewer$"
-    open-floating true
-}
-
-window-rule {
     match app-id=r#"code$"#
     open-on-workspace "code"
 }
-
 window-rule {
     match app-id=r#"evolution"#
     open-on-workspace "mail"
 }
 
-window-rule {
+window-rule { // floating
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    match app-id=r#"org.telegram.desktop"# title="^Media viewer$"
     match app-id="screenshot" title="R.Screenshot"
+    match app-id="org.gnome.clocks"
+    match app-id="org.gnome.Calendar"
+    match app-id="com.github.hluk.copyq"
+    match app-id="xdg-desktop-portal-gtk"
+    match app-id="evolution-alarm-notify"
+    match app-id="simpleNotepad"
+    match app-id="yad"
+    match app-id="blueman-manager"
+    match app-id="localsend_app"
+    match app-id="pavucontrol"
+    match app-id="openlogi-action-ring"
+    match title=r#"^Bitwarden$"#
+    match app-id="nemo" title=r#"^Properties$"#
     open-floating true
 }
 
 window-rule {
-    match app-id=r#"org.gnome.clocks|xdg-desktop-portal-gtk|evolution-alarm-notify|simpleNotepad|yad|com.github.hluk.copyq|blueman-manager|localsend_app|pavucontrol|org.gnome.Calendar"#
+    match app-id=r#"^brave-nngceckbapebfimnlniiiahkandclblb-Default$"#
     open-floating true
+    default-column-width { fixed 400; }
+    default-window-height { fixed 600; }
 }
 
 window-rule {
     match is-floating=true
-    border {
-        off
-    }
-    focus-ring {
-        off
-    }
-    shadow {
-        on
-    }
-
+    border { off; }
+    focus-ring { off; }
+    shadow { on; }
 }
 
+//layer rules
 layer-rule {
     match namespace="waybar"
-    background-effect {
-        blur true
-    }
+    background-effect { blur true; }
 }
-
 layer-rule {
     match namespace="^launcher$"
     block-out-from "screencast"
-    background-effect {
-        blur true
-        xray false
-    }
-    shadow {
-        on
-    }
+    background-effect { blur true; xray false; }
+    shadow { on; }
     geometry-corner-radius 10
-
 }
-
 layer-rule {
     match namespace="^kitty-quick-access$"
-    background-effect {
-        blur true
-        xray false
-    }
+    background-effect { blur true; xray false; }
+    shadow { on; }
 }
-
 layer-rule {
-    match namespace="mako"
-    background-effect {
-        blur true
-        xray false
-    }
+    match namespace="notifications"
+    match namespace="output-overlay"
+    background-effect { blur true; xray false; }
+    shadow { on; }
+    geometry-corner-radius 10
+    baba-is-float true
 }
 
 gestures {
-    hot-corners {
-        top-right
-    }
-    
+    hot-corners { top-right; }
     dnd-edge-workspace-switch {
         trigger-height 50
         delay-ms 100
         max-speed 3000
     }
-
     dnd-edge-view-scroll {
         trigger-width 30
         delay-ms 100
         max-speed 3000
     }
-
 }

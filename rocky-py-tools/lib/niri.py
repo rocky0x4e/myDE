@@ -25,11 +25,11 @@ class niriWindow:
 
     @property
     def isFocused(self):
-        return self.data['is_focused']
+        return self.data['is_focused'] or False
 
     @property
     def workspaceId(self):
-        return self.data['workspace_id']
+        return self.data['workspace_id'] or 0
 
     @property
     def title(self):
@@ -37,7 +37,7 @@ class niriWindow:
 
     @property
     def posInRibbon(self):
-        return self.data['layout']['pos_in_scrolling_layout']
+        return self.data['layout']['pos_in_scrolling_layout'] or [0, 0]
 
     @property
     def width(self):

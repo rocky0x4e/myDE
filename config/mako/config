@@ -2,7 +2,7 @@
 max-history=50
 default-timeout=5000
 border-size=0
-border-radius=5
+border-radius=10
 background-color=#222121dd
 format=  %s\n  %b\n\n  %a
 height=500
@@ -12,5 +12,7 @@ outer-margin=30
 progress-color=source #222121ff
 layer=overlay
 markup=1
+padding=10
+margin=0
 
 include=~/.config/mako/rules

@@ -50,7 +50,14 @@
     },
     "clock#time": {
         "format": "{:%H:%M}",
-        "tooltip": false,
+        "timezone-tooltip-format": "{:%H:%M %Z}",
+        "tooltip-format": "{tz_list}",
+        "timezones": [
+            "",
+            "Asia/Ho_Chi_Minh",
+            "UTC"
+        ],
+        "tooltip": true,
         "calendar": {
             "mode": "month",
             "format": {
